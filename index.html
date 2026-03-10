@@ -1,0 +1,825 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в осознанное сновидение — 30-минутная практика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep: #0a0a0f;
+            --void: #12121a;
+            --mist: #1a1a25;
+            --gold: #c9a962;
+            --gold-light: #e8d5a3;
+            --text: #e8e6e1;
+            --text-dim: #9a9590;
+            --accent: #4a5568;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .void-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(74, 85, 104, 0.1) 0%, transparent 50%),
+                var(--deep);
+        }
+
+        .void-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(201, 169, 98, 0.1);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            border-radius: 100px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 40px;
+        }
+
+        .hero-badge::before {
+            content: '◦';
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-dim);
+            max-width: 540px;
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+
+        .video-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, rgba(201, 169, 98, 0.15) 0%, rgba(201, 169, 98, 0.05) 100%);
+            border: 1px solid rgba(201, 169, 98, 0.4);
+            border-radius: 100px;
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            margin-bottom: 32px;
+        }
+
+        .video-trigger:hover {
+            background: linear-gradient(135deg, rgba(201, 169, 98, 0.25) 0%, rgba(201, 169, 98, 0.1) 100%);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 60px rgba(201, 169, 98, 0.15);
+        }
+
+        .video-trigger::before {
+            content: '▶';
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gold);
+            color: var(--deep);
+            border-radius: 50%;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .video-trigger:hover::before {
+            transform: scale(1.1);
+        }
+
+        .price-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .price-note {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Problem section */
+        .problem {
+            padding: 100px 0;
+            background: var(--void);
+            position: relative;
+        }
+
+        .problem::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 32px;
+        }
+
+        .problem-text {
+            color: var(--text-dim);
+            font-size: 1.0625rem;
+            margin-bottom: 24px;
+        }
+
+        .problem-highlight {
+            color: var(--text);
+            font-style: italic;
+            border-left: 2px solid var(--gold);
+            padding-left: 24px;
+            margin: 32px 0;
+        }
+
+        /* Insight section */
+        .insight {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .insight-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 40px;
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--gold);
+        }
+
+        .insight-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-style: italic;
+            color: var(--gold-light);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.5;
+        }
+
+        .insight-source {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Practice keys */
+        .keys {
+            padding: 100px 0;
+            background: var(--void);
+        }
+
+        .keys-grid {
+            display: grid;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .key-card {
+            background: var(--mist);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.4s ease;
+        }
+
+        .key-card:hover {
+            border-color: rgba(201, 169, 98, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .key-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .key-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .key-desc {
+            color: var(--text-dim);
+            font-size: 15px;
+        }
+
+        .key-detail {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* Levels table */
+        .levels {
+            padding: 100px 0;
+        }
+
+        .levels-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        .levels-table th {
+            text-align: left;
+            padding: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.3);
+            font-weight: 500;
+        }
+
+        .levels-table td {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-dim);
+        }
+
+        .levels-table tr:hover td {
+            color: var(--text);
+            background: rgba(201, 169, 98, 0.03);
+        }
+
+        .level-name {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Benefits */
+        .benefits {
+            padding: 100px 0;
+            background: var(--void);
+        }
+
+        .benefits-list {
+            display: grid;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 24px;
+            padding: 32px;
+            background: var(--mist);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .benefit-icon {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            background: rgba(201, 169, 98, 0.1);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .benefit-content h4 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .benefit-content p {
+            color: var(--text-dim);
+            font-size: 15px;
+        }
+
+        /* Audio value */
+        .audio-value {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .audio-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .audio-feature {
+            padding: 32px 24px;
+        }
+
+        .audio-feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            border: 1px dashed rgba(201, 169, 98, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .audio-feature h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .audio-feature p {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        /* CTA section */
+        .cta {
+            padding: 120px 0;
+            background: var(--void);
+            text-align: center;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cta-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-style: italic;
+            color: var(--gold-light);
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 28px 56px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8954e 100%);
+            color: var(--deep);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 100px;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 60px rgba(201, 169, 98, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 80px rgba(201, 169, 98, 0.4);
+        }
+
+        .cta-price {
+            margin-top: 32px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+        }
+
+        .cta-note {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .benefit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .benefit-icon {
+                margin: 0 auto;
+            }
+            
+            .levels-table {
+                font-size: 14px;
+            }
+            
+            .levels-table th,
+            .levels-table td {
+                padding: 16px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="void-bg"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">Аудиопрактика 30 минут</div>
+            <h1>Вход в осознанное сновидение</h1>
+            <p class="hero-subtitle">Без усилий. Без медитации «правильно». Без необходимости заслуживать покой.</p>
+            
+            <a href="https://vkvideo.ru/video-186690269_456239291?t=12s" target="_blank" class="video-trigger">
+                Смотреть введение
+            </a>
+            
+            <div class="price-tag">1 308 ₽</div>
+            <div class="price-note">Мгновенный доступ</div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="problem">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Проблема</div>
+                <h2>Вы делаете всё «правильно». Отдыхаете. Питаетесь. Медитируете. Но усталость не уходит.</h2>
+                <p class="problem-text">Потому что усталость — не от недосыпа. Это тихий протест против божественного совершенства «сейчас».</p>
+                <p class="problem-text">Вы теряете энергию не от дел. А от внутреннего сопротивления реальности. От убеждения, что любовь, покой, гармонию нужно <em>заслужить</em> через сверхусилия.</p>
+                <div class="problem-highlight">
+                    Мы несчастны лишь потому, что убедили себя: источник нужно искать вовне — в отпуске, признании, будущих «когда-нибудь».
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insight -->
+    <section class="insight">
+        <div class="container">
+            <div class="fade-in">
+                <div class="insight-icon">✦</div>
+                <p class="insight-quote">«Настоящее самопроисходящее. Оно не зависит от нашей воли, усилий или планов. В этом и кроется истинная свобода: нам не нужно «строить» реальность, нам достаточно в ней присутствовать.»</p>
+                <div class="insight-source">Ключевой инсайт практики</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Levels -->
+    <section class="levels">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Три уровня входа</div>
+                <h2>От вертикали к полному отпусканию</h2>
+                
+                <table class="levels-table">
+                    <thead>
+                        <tr>
+                            <th>Уровень</th>
+                            <th>Поза</th>
+                            <th>Назначение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="level-name">1. Джунью цигун</td>
+                            <td>«Дерево» — стоя</td>
+                            <td>Стабилизация в вертикали. Начальный этап саморегуляции.</td>
+                        </tr>
+                        <tr>
+                            <td class="level-name">2. Моцза</td>
+                            <td>Поза лотоса — сидя</td>
+                            <td>Углубление присутствия. Промежуточный этап.</td>
+                        </tr>
+                        <tr>
+                            <td class="level-name">3. Шавасана</td>
+                            <td>Лёжа, полное расслабление</td>
+                            <td>Самый глубокий вариант погружения. Вектор — точка входа в практику.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keys -->
+    <section class="keys">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Ключи практики</div>
+                <h2>Технологии, которые вы получите</h2>
+                
+                <div class="keys-grid">
+                    <div class="key-card">
+                        <div class="key-number">01</div>
+                        <h3 class="key-title">Дивергентный взгляд</h3>
+                        <p class="key-desc">Глаза открыты. Правый глаз видит то, чего не видит левый — и наоборот. Рассинхронизация фокуса ломает структуру привычного восприятия.</p>
+                        <div class="key-detail">Привычная реальность рассыпается. Открывается доступ к подсознанию и сверхсознанию.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">02</div>
+                        <h3 class="key-title">Осознанное зевание</h3>
+                        <p class="key-desc">С открытыми глазами запускает обильное выделение слёз. Это физический сигнал нервной системе: можно отпустить контроль.</p>
+                        <div class="key-detail">Практика перед каждым приёмом пищи. Правило: зевать, плакать, отпускать.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">03</div>
+                        <h3 class="key-title">Положение зрачков</h3>
+                        <p class="key-desc">Слегка приподняты вверх. В темноте происходит естественно, особенно когда текут слёзы.</p>
+                        <div class="key-detail">Облегчает переход в состояние «сверхсознания» — осознания, что окружающая реальность создаётся силой воображения.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">04</div>
+                        <h3 class="key-title">Саморегуляция шеи</h3>
+                        <p class="key-desc">Полное отпускание контроля. Наблюдение за тем, как голова и тело движутся сами — медленно, по внутренним ритмам.</p>
+                        <div class="key-detail">Шея — ключ к глубинному расслаблению. Когда она отпускается, ум замирает.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">05</div>
+                        <h3 class="key-title">Артикуляция тишины</h3>
+                        <p class="key-desc">Мысленное «проговаривание» того, что слышите. Как вы подсознательно повторяете за собеседником — но применено к безмолвию.</p>
+                        <div class="key-detail">Внимание полностью закрепляется в тишине. Это феномен артикуляции — встроенный механизм сознания.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">06</div>
+                        <h3 class="key-title">«Любимая Тхарма»</h3>
+                        <p class="key-desc">Обращение к Вселенной: «Я есть, я не знаю, кто я. Освободи меня от всего, что мешает наслаждаться тишиной».</p>
+                        <div class="key-detail">Вход в истину через признание не-знания. Исцеление страха, жалости к себе, чувства собственной важности.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">07</div>
+                        <h3 class="key-title">Мимическая трансформация</h3>
+                        <p class="key-desc">Каменное лицо переходит в едва заметную микроскопическую улыбку. Рот слегка приоткрыт.</p>
+                        <div class="key-detail">От напряжения к теплу без причины. Не эмоция — состояние.</div>
+                    </div>
+                    
+                    <div class="key-card">
+                        <div class="key-number">08</div>
+                        <h3 class="key-title">Абсолютная синхронизация</h3>
+                        <p class="key-desc">Одна рука на сердце, другая на животе. Дыхание перестраивается под пульс: вдох и выдох совпадают с ударами.</p>
+                        <div class="key-detail">Тело и внимание становятся единым потоком. Например: 3 удара — вдох, 3 удара — выдох.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Что изменится</div>
+                <h2>Результаты практики</h2>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">⚡</div>
+                        <div class="benefit-content">
+                            <h4>Возвращение энергии</h4>
+                            <p>Радость — не бонус, а технический индикатор. Когда вы перестаёте быть «несогласным» с настоящим, поток восстанавливается мгновенно. Усталость уходит не от отдыха — от прекращения сопротивления.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">◉</div>
+                        <div class="benefit-content">
+                            <h4>Осознанные сновидения</h4>
+                            <p>Вы научитесь узнавать «это сон» не через проверки реальности, а через качество присутствия, которое переносится из бодрствования. Сон перестаёт быть «отключением».</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">◎</div>
+                        <div class="benefit-content">
+                            <h4>Свобода от вины</h4>
+                            <p>Вы — творец своей реальности. Боль от других — ваш выбор из «квантового супа». Вопрос «Для чего я это создаю?» превращает страдание в инструмент эволюции.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✦</div>
+                        <div class="benefit-content">
+                            <h4>Состояние «Мне нормально»</h4>
+                            <p>Не эйфория. Не достижение. Тихая уверенность: этого достаточно для вечности. Не нужно никуда исчезнуть, не нужно становиться кем-то другим.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Value -->
+    <section class="audio-value">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Почему аудио</div>
+                <h2>Преимущества формата</h2>
+                
+                <div class="audio-features">
+                    <div class="audio-feature">
+                        <div class="audio-feature-icon">🎧</div>
+                        <h4>Голосовое ведение</h4>
+                        <p>Не нужно запоминать последовательность. Практика ведёт вас шаг за шагом — от зевания до синхронизации с пульсом.</p>
+                    </div>
+                    
+                    <div class="audio-feature">
+                        <div class="audio-feature-icon">⏱</div>
+                        <h4>Тайминг 30 минут</h4>
+                        <p>Оптимальная длительность для полного погружения. Достаточно для расслабления, недостаточно для отговорок «нет времени».</p>
+                    </div>
+                    
+                    <div class="audio-feature">
+                        <div class="audio-feature-icon">↻</div>
+                        <h4>Повторное использование</h4>
+                        <p>Каждый прослушивание — новый опыт. Глубина зависит от вашего состояния, аудио адаптируется под вас.</p>
+                    </div>
+                    
+                    <div class="audio-feature">
+                        <div class="audio-feature-icon">📵</div>
+                        <h4>Отключение от экрана</h4>
+                        <p>Глаза открыты, но взгляд расфокусирован. Нет визуальных отвлекающих факторов — только голос и ваше тело.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="fade-in">
+                <p class="cta-question">Что изменится в вашей жизни сегодня, если вы прямо сейчас согласитесь с тем, что этот момент — лучший из всех возможных?</p>
+                
+                <a href="https://t.me/tribute/app?startapp=pszK" class="cta-button">
+                    Получить практику — 1 308 ₽
+                </a>
+                
+                <div class="cta-price">1 308 ₽</div>
+                <p class="cta-note">Мгновенный доступ после оплаты • Формат: аудио MP3 + текстовое описание ключей</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">Практика основана на материалах «Архитектуры тишины»</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
